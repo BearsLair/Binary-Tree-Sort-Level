@@ -7,7 +7,34 @@ class Node {
 }
 
 function treeByLevels(rootNode) {
-  return [];
+  const levelRecursion = (node, level = 0, levelOrder = []) => {
+    if (node === null) {
+      return;
+    }
+
+    if (levelOrder.length <= level) {
+      levelOrder.push([]);
+    }
+
+    levelOrder[level].push(node.value);
+
+    levelRecursion(node.left, level + 1, levelOrder);
+    levelRecursion(node.right, level + 1, levelOrder);
+
+    return levelOrder;
+  };
+
+  const valuesByLevel = levelRecursion(rootNode);
+
+  let orderedArray = [];
+
+  for (let i = 0; i < valuesByLevel.length; i++) {
+    for (let k = 0; k < valuesByLevel[i].length; k++) {
+      orderedArray.push(valuesByLevel[i][k]);
+    }
+  }
+
+  return orderedArray;
 }
 
 const treeOne = new Node(
